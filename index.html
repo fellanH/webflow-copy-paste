@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Webflow Library</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; background: #f4f4f4; max-width: 1200px; margin: 0 auto; }
+        
+        /* THE INPUT SECTION */
+        .creator-box { background: #333; color: white; padding: 20px; border-radius: 8px; margin-bottom: 40px; }
+        textarea { width: 100%; height: 100px; margin-top: 10px; padding: 10px; border-radius: 4px; border: none; font-family: monospace; }
+        .output-code { background: #111; color: #0f0; padding: 10px; margin-top: 10px; white-space: pre-wrap; word-break: break-all; font-family: monospace; display: none; max-height: 200px; overflow-y: auto;}
+        
+        /* THE LIBRARY GRID */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        button { 
+            background: #4353ff; color: white; border: none; padding: 10px 20px; 
+            border-radius: 4px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 10px;
+        }
+        button:hover { background: #3242cc; }
+    </style>
+</head>
+<body>
+
+    <div class="creator-box">
+        <h2>➕ Add New Component</h2>
+        <p>Copy an element in Webflow (Cmd+C), then click inside this box and Paste (Cmd+V).</p>
+        <textarea id="pasteZone" placeholder="Paste here to extract Webflow JSON..."></textarea>
+        
+        <div id="result" class="output-code"></div>
+    </div>
+
+    <h2>📚 My Library</h2>
+    <div class="grid" id="app"></div>
+
+    <script>
+        // --- PART A: THE PASTE EXTRACTOR ---
+        const pasteZone = document.getElementById('pasteZone');
+        const result = document.getElementById('result');
+    
+        pasteZone.addEventListener('paste', (event) => {
+            const webflowData = event.clipboardData.getData('application/json');
+            if (webflowData) {
+                event.preventDefault();
+                // Re-stringify to clean up formatting
+                const cleanString = JSON.stringify(JSON.parse(webflowData));
+                result.style.display = 'block';
+                result.textContent = cleanString;
+                alert("✅ JSON Extracted! Copy the green text below.");
+            } else {
+                console.log("No Webflow JSON found in clipboard.");
+            }
+        });
+    
+        // --- PART B: YOUR LIBRARY ---
+        // Load components dynamically from separate files
+        const app = document.getElementById('app');
+        
+        async function loadComponents() {
+            try {
+                // Load the component manifest
+                const manifestResponse = await fetch('components/index.json');
+                const manifest = await manifestResponse.json();
+                
+                // Load all component data files
+                const components = await Promise.all(
+                    manifest.map(async (item) => {
+                        const response = await fetch(`components/${item.file}`);
+                        const data = await response.text(); // Get as text to preserve JSON structure
+                        return {
+                            name: item.name,
+                            data: data.trim() // Remove any trailing whitespace
+                        };
+                    })
+                );
+                
+                // Render components
+                renderComponents(components);
+            } catch (error) {
+                console.error('Error loading components:', error);
+                app.innerHTML = `<div class="card"><p style="color: red;">Error loading components. Make sure you're running a local server (e.g., python3 -m http.server or npx serve).</p></div>`;
+            }
+        }
+        
+        function renderComponents(components) {
+            components.forEach(comp => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                const title = document.createElement('h3');
+                title.innerText = comp.name;
+                
+                const btn = document.createElement('button');
+                btn.innerText = "Copy to Webflow";
+                
+                // --- THE CRITICAL FIX IS HERE ---
+                btn.onclick = () => {
+                    // 1. SMART UUID REGENERATION (Fixes the "Two Roots" Crash)
+                    // Use a Map to maintain referential integrity - same UUID always maps to same new UUID
+                    const idMap = new Map();
+                    
+                    const jsonString = comp.data.replace(
+                        /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, 
+                        (match) => {
+                            if (!idMap.has(match)) {
+                                idMap.set(match, crypto.randomUUID());
+                            }
+                            return idMap.get(match);
+                        }
+                    );
+        
+                    // 2. Define a one-time "Copy" event listener
+                    // This listener intercepts the browser's copy command and injects our custom data
+                    const handleCopy = (e) => {
+                        e.preventDefault(); // Stop the browser from copying text normally
+                        
+                        // We can write "application/json" directly here without the "web " prefix!
+                        e.clipboardData.setData('application/json', jsonString);
+                        e.clipboardData.setData('text/plain', 'Webflow Component (Paste in Designer)');
+                    };
+        
+                    // 3. Register the listener
+                    document.addEventListener('copy', handleCopy);
+        
+                    // 4. Trigger the copy command programmatically
+                    try {
+                        document.execCommand('copy');
+                        
+                        // UI Feedback
+                        const originalText = btn.innerText;
+                        btn.innerText = "✅ Copied!";
+                        setTimeout(() => btn.innerText = "Copy to Webflow", 2000);
+                    } catch (err) {
+                        console.error("Copy failed", err);
+                        alert("Copy failed.");
+                    }
+        
+                    // 5. Clean up: Remove the listener immediately so normal copying works again
+                    document.removeEventListener('copy', handleCopy);
+                };
+        
+                card.appendChild(title);
+                card.appendChild(btn);
+                app.appendChild(card);
+            });
+        }
+        
+        // Load and render components on page load
+        loadComponents();
+    </script>
+</body>
+</html>
+

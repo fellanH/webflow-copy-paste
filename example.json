@@ -1,0 +1,530 @@
+{
+    "type": "@webflow/XscpData",
+    "payload": {
+        "nodes": [
+            {
+                "_id": "979bf4a9-ebbb-e80a-011c-5870d2ac8c6a",
+                "type": "Block",
+                "tag": "div",
+                "classes": [
+                    "5a84bcb1-4019-ebe3-e1e8-3547ae97c521"
+                ],
+                "children": [
+                    "48ca165d-72de-c527-6630-d6630640714c"
+                ],
+                "data": {
+                    "text": false,
+                    "tag": "div",
+                    "devlink": {
+                        "runtimeProps": {},
+                        "slot": ""
+                    },
+                    "displayName": "",
+                    "attr": {
+                        "id": ""
+                    },
+                    "xattr": [],
+                    "search": {
+                        "exclude": false
+                    },
+                    "visibility": {
+                        "conditions": []
+                    }
+                }
+            },
+            {
+                "_id": "48ca165d-72de-c527-6630-d6630640714c",
+                "type": "Block",
+                "tag": "div",
+                "classes": [
+                    "4b7209cd-a147-514b-0aa8-518754ac8489",
+                    "ba9ea691-6a72-67e1-efee-691c992b907e"
+                ],
+                "children": [
+                    "c70bb778-b3c6-65c8-ffab-380b420498a5"
+                ],
+                "data": {
+                    "text": false,
+                    "tag": "div",
+                    "devlink": {
+                        "runtimeProps": {},
+                        "slot": ""
+                    },
+                    "displayName": "",
+                    "attr": {
+                        "id": ""
+                    },
+                    "xattr": [],
+                    "search": {
+                        "exclude": false
+                    },
+                    "visibility": {
+                        "conditions": []
+                    }
+                }
+            },
+            {
+                "_id": "c70bb778-b3c6-65c8-ffab-380b420498a5",
+                "type": "Block",
+                "tag": "div",
+                "classes": [
+                    "2438024d-cde8-a36d-7b9c-229717f10a3d"
+                ],
+                "children": [
+                    "9a2c300b-2443-c44a-4a50-e323de551b3d"
+                ],
+                "data": {
+                    "text": false,
+                    "tag": "div",
+                    "devlink": {
+                        "runtimeProps": {},
+                        "slot": ""
+                    },
+                    "displayName": "",
+                    "attr": {
+                        "id": ""
+                    },
+                    "xattr": [],
+                    "search": {
+                        "exclude": false
+                    },
+                    "visibility": {
+                        "conditions": []
+                    }
+                }
+            },
+            {
+                "_id": "9a2c300b-2443-c44a-4a50-e323de551b3d",
+                "type": "Block",
+                "tag": "div",
+                "classes": [
+                    "a7e22ba2-a0ef-80f5-5159-22259931b68e"
+                ],
+                "children": [
+                    "a2a8992f-a99f-42f8-0153-606775bbb9ad",
+                    "160ba6d2-f932-1ddd-6144-c3a7e7b21eb5"
+                ],
+                "data": {
+                    "text": false,
+                    "tag": "div",
+                    "devlink": {
+                        "runtimeProps": {},
+                        "slot": ""
+                    },
+                    "displayName": "",
+                    "attr": {
+                        "id": ""
+                    },
+                    "xattr": [],
+                    "search": {
+                        "exclude": false
+                    },
+                    "visibility": {
+                        "conditions": []
+                    }
+                }
+            },
+            {
+                "_id": "a2a8992f-a99f-42f8-0153-606775bbb9ad",
+                "type": "Block",
+                "tag": "div",
+                "classes": [
+                    "88f389e2-5237-45e5-1c94-3b195d2f683b"
+                ],
+                "children": [
+                    "5558bc04-1453-a31a-c608-5c8c42c90af8",
+                    "f30d207a-47af-5b3d-23d2-9c77eb0204ca",
+                    "1c5b0804-b247-cfe4-2740-75a7e3014217"
+                ],
+                "data": {
+                    "text": false,
+                    "tag": "div",
+                    "devlink": {
+                        "runtimeProps": {},
+                        "slot": ""
+                    },
+                    "displayName": "",
+                    "attr": {
+                        "id": ""
+                    },
+                    "xattr": [],
+                    "search": {
+                        "exclude": false
+                    },
+                    "visibility": {
+                        "conditions": []
+                    },
+                    "style": {
+                        "base": {
+                            "main": {
+                                "noPseudo": {}
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                "_id": "5558bc04-1453-a31a-c608-5c8c42c90af8",
+                "type": "Heading",
+                "tag": "h1",
+                "classes": [],
+                "children": [
+                    "bcdbda3f-0d15-8174-61a7-77f28a085986"
+                ],
+                "data": {
+                    "tag": "h1",
+                    "devlink": {
+                        "runtimeProps": {},
+                        "slot": ""
+                    },
+                    "displayName": "",
+                    "attr": {
+                        "id": ""
+                    },
+                    "xattr": [],
+                    "search": {
+                        "exclude": false
+                    },
+                    "visibility": {
+                        "conditions": []
+                    },
+                    "style": {
+                        "base": {
+                            "main": {
+                                "noPseudo": {}
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                "_id": "bcdbda3f-0d15-8174-61a7-77f28a085986",
+                "text": true,
+                "v": "Heading"
+            },
+            {
+                "_id": "f30d207a-47af-5b3d-23d2-9c77eb0204ca",
+                "type": "Paragraph",
+                "tag": "p",
+                "classes": [],
+                "children": [
+                    "6504a188-edba-d02e-d3fe-9f5fab89863b"
+                ],
+                "data": {
+                    "devlink": {
+                        "runtimeProps": {},
+                        "slot": ""
+                    },
+                    "displayName": "",
+                    "attr": {
+                        "id": ""
+                    },
+                    "xattr": [],
+                    "search": {
+                        "exclude": false
+                    },
+                    "visibility": {
+                        "conditions": []
+                    },
+                    "style": {
+                        "base": {
+                            "main": {
+                                "noPseudo": {}
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                "_id": "6504a188-edba-d02e-d3fe-9f5fab89863b",
+                "text": true,
+                "v": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat. Aenean faucibus nibh et justo cursus id rutrum lorem imperdiet. Nunc ut sem vitae risus tristique posuere."
+            },
+            {
+                "_id": "1c5b0804-b247-cfe4-2740-75a7e3014217",
+                "type": "Link",
+                "tag": "a",
+                "classes": [],
+                "children": [
+                    "42870032-94b2-14fd-962a-331e9bede2bb"
+                ],
+                "data": {
+                    "button": true,
+                    "block": "",
+                    "link": {
+                        "mode": "external",
+                        "url": "#"
+                    },
+                    "eventIds": [],
+                    "attr": {
+                        "id": ""
+                    },
+                    "devlink": {
+                        "runtimeProps": {},
+                        "slot": ""
+                    },
+                    "displayName": "",
+                    "xattr": [],
+                    "search": {
+                        "exclude": true
+                    },
+                    "visibility": {
+                        "conditions": []
+                    }
+                }
+            },
+            {
+                "_id": "42870032-94b2-14fd-962a-331e9bede2bb",
+                "text": true,
+                "v": "Button Text"
+            },
+            {
+                "_id": "160ba6d2-f932-1ddd-6144-c3a7e7b21eb5",
+                "type": "DynamoWrapper",
+                "tag": "div",
+                "classes": [],
+                "children": [
+                    "743109c5-bf41-f4ee-4248-111755df3653",
+                    "14537a9c-0dfe-d39a-b20a-73c169d3254c"
+                ],
+                "data": {
+                    "search": {
+                        "exclude": true
+                    },
+                    "tag": "div",
+                    "displayName": "",
+                    "attr": {
+                        "id": ""
+                    },
+                    "xattr": [],
+                    "visibility": {
+                        "conditions": []
+                    },
+                    "dyn": {
+                        "type": "wrapper"
+                    },
+                    "style": {
+                        "base": {
+                            "main": {
+                                "noPseudo": {}
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                "_id": "743109c5-bf41-f4ee-4248-111755df3653",
+                "type": "DynamoList",
+                "tag": "div",
+                "classes": [],
+                "children": [
+                    "ac53c1c8-5fd4-5aef-783f-d259eb1a4cad"
+                ],
+                "data": {
+                    "tag": "div",
+                    "displayName": "",
+                    "attr": {
+                        "id": ""
+                    },
+                    "xattr": [],
+                    "search": {
+                        "exclude": false
+                    },
+                    "visibility": {
+                        "conditions": []
+                    },
+                    "dyn": {
+                        "type": "list"
+                    }
+                }
+            },
+            {
+                "_id": "ac53c1c8-5fd4-5aef-783f-d259eb1a4cad",
+                "type": "DynamoItem",
+                "tag": "div",
+                "classes": [],
+                "children": [],
+                "data": {
+                    "displayName": "",
+                    "attr": {
+                        "id": ""
+                    },
+                    "xattr": [],
+                    "search": {
+                        "exclude": false
+                    },
+                    "visibility": {
+                        "conditions": []
+                    },
+                    "dyn": {
+                        "type": "item",
+                        "grid": 12
+                    }
+                }
+            },
+            {
+                "_id": "14537a9c-0dfe-d39a-b20a-73c169d3254c",
+                "type": "DynamoEmpty",
+                "tag": "div",
+                "classes": [],
+                "children": [
+                    "75b31f80-92c7-7d92-2506-b4bb34964751"
+                ],
+                "data": {
+                    "tag": "div",
+                    "displayName": "",
+                    "attr": {
+                        "id": ""
+                    },
+                    "xattr": [],
+                    "search": {
+                        "exclude": false
+                    },
+                    "visibility": {
+                        "conditions": []
+                    },
+                    "dyn": {
+                        "type": "empty"
+                    }
+                }
+            },
+            {
+                "_id": "75b31f80-92c7-7d92-2506-b4bb34964751",
+                "type": "Block",
+                "tag": "div",
+                "classes": [],
+                "children": [
+                    "b378737d-093b-a27c-ddff-0ab79e3ce50a"
+                ],
+                "data": {
+                    "text": true,
+                    "tag": "div",
+                    "devlink": {
+                        "runtimeProps": {},
+                        "slot": ""
+                    },
+                    "displayName": "",
+                    "attr": {
+                        "id": ""
+                    },
+                    "xattr": [],
+                    "search": {
+                        "exclude": false
+                    },
+                    "visibility": {
+                        "conditions": []
+                    }
+                }
+            },
+            {
+                "_id": "b378737d-093b-a27c-ddff-0ab79e3ce50a",
+                "text": true,
+                "v": "No items found."
+            }
+        ],
+        "styles": [
+            {
+                "_id": "5a84bcb1-4019-ebe3-e1e8-3547ae97c521",
+                "fake": false,
+                "type": "class",
+                "name": "section_demo",
+                "namespace": "",
+                "comb": "",
+                "styleLess": "",
+                "variants": {},
+                "children": [],
+                "createdBy": "649954e9e527dd82abcafba5",
+                "origin": null,
+                "selector": null
+            },
+            {
+                "_id": "4b7209cd-a147-514b-0aa8-518754ac8489",
+                "fake": false,
+                "type": "class",
+                "name": "padding-global",
+                "namespace": "",
+                "comb": "",
+                "styleLess": "margin-right: 5vw; margin-left: 5vw;",
+                "variants": {},
+                "children": [
+                    "ba9ea691-6a72-67e1-efee-691c992b907e"
+                ],
+                "createdBy": "649954e9e527dd82abcafba5",
+                "origin": null,
+                "selector": null
+            },
+            {
+                "_id": "ba9ea691-6a72-67e1-efee-691c992b907e",
+                "fake": false,
+                "type": "class",
+                "name": "padding-section-large",
+                "namespace": "",
+                "comb": "&",
+                "styleLess": "",
+                "variants": {},
+                "children": [],
+                "createdBy": "649954e9e527dd82abcafba5",
+                "origin": null,
+                "selector": null
+            },
+            {
+                "_id": "2438024d-cde8-a36d-7b9c-229717f10a3d",
+                "fake": false,
+                "type": "class",
+                "name": "container-large",
+                "namespace": "",
+                "comb": "",
+                "styleLess": "max-width: 80rem;",
+                "variants": {},
+                "children": [],
+                "createdBy": "649954e9e527dd82abcafba5",
+                "origin": null,
+                "selector": null
+            },
+            {
+                "_id": "a7e22ba2-a0ef-80f5-5159-22259931b68e",
+                "fake": false,
+                "type": "class",
+                "name": "2-col-grid",
+                "namespace": "",
+                "comb": "",
+                "styleLess": "display: grid; grid-auto-columns: 1fr; grid-column-gap: 16px; grid-row-gap: 16px; grid-template-columns: 1fr 1fr; grid-template-rows: auto;",
+                "variants": {},
+                "children": [],
+                "createdBy": "649954e9e527dd82abcafba5",
+                "origin": null,
+                "selector": null
+            },
+            {
+                "_id": "88f389e2-5237-45e5-1c94-3b195d2f683b",
+                "fake": false,
+                "type": "class",
+                "name": "column",
+                "namespace": "",
+                "comb": "",
+                "styleLess": "",
+                "variants": {},
+                "children": [],
+                "createdBy": "649954e9e527dd82abcafba5",
+                "origin": null,
+                "selector": null
+            }
+        ],
+        "assets": [],
+        "ix1": [],
+        "ix2": {
+            "interactions": [],
+            "events": [],
+            "actionLists": []
+        }
+    },
+    "meta": {
+        "droppedLinks": 0,
+        "dynBindRemovedCount": 0,
+        "dynListBindRemovedCount": 0,
+        "paginationRemovedCount": 1,
+        "universalBindingsRemovedCount": 0,
+        "unlinkedSymbolCount": 0,
+        "codeComponentsRemovedCount": 0
+    }
+}

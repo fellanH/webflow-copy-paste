@@ -1,0 +1,206 @@
+{
+    "designSystem": {
+      "name": "My Webflow Design System",
+      "version": "1.0.0"
+    },
+    
+    "classLibrary": {
+      "padding": {
+        "global": {
+          "name": "padding-global",
+          "styleLess": "margin-right: 5vw; margin-left: 5vw;",
+          "combinesWith": ["padding-section-small", "padding-section-medium", "padding-section-large"]
+        },
+        "section": {
+          "small": {
+            "name": "padding-section-small",
+            "comb": "&",
+            "styleLess": "padding-top: 3rem; padding-bottom: 3rem;"
+          },
+          "medium": {
+            "name": "padding-section-medium",
+            "comb": "&",
+            "styleLess": "padding-top: 5rem; padding-bottom: 5rem;"
+          },
+          "large": {
+            "name": "padding-section-large",
+            "comb": "&",
+            "styleLess": "padding-top: 8rem; padding-bottom: 8rem;"
+          }
+        }
+      },
+      "containers": {
+        "small": {
+          "name": "container-small",
+          "styleLess": "max-width: 60rem;"
+        },
+        "medium": {
+          "name": "container-medium",
+          "styleLess": "max-width: 70rem;"
+        },
+        "large": {
+          "name": "container-large",
+          "styleLess": "max-width: 80rem;"
+        }
+      },
+      "grids": {
+        "2col": {
+          "name": "2-col-grid",
+          "styleLess": "display: grid; grid-auto-columns: 1fr; grid-column-gap: 16px; grid-row-gap: 16px; grid-template-columns: 1fr 1fr; grid-template-rows: auto;"
+        },
+        "3col": {
+          "name": "3-col-grid",
+          "styleLess": "display: grid; grid-auto-columns: 1fr; grid-column-gap: 16px; grid-row-gap: 16px; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto;"
+        },
+        "column": {
+          "name": "column",
+          "styleLess": ""
+        }
+      }
+    },
+    
+    "componentPatterns": {
+      "section": {
+        "description": "Standard section wrapper",
+        "structure": [
+          {
+            "type": "Block",
+            "tag": "div",
+            "classes": ["padding-global", "padding-section-large"],
+            "children": ["container"]
+          },
+          {
+            "type": "Block",
+            "tag": "div",
+            "classes": ["container-large"],
+            "role": "container"
+          }
+        ]
+      },
+      "card": {
+        "description": "Content card pattern",
+        "structure": [
+          {
+            "type": "Block",
+            "tag": "div",
+            "classes": ["column"],
+            "children": ["heading", "paragraph", "button"]
+          }
+        ]
+      },
+      "button": {
+        "description": "Button component",
+        "structure": [
+          {
+            "type": "Link",
+            "tag": "a",
+            "classes": [],
+            "data": {
+              "button": true,
+              "link": {
+                "mode": "external",
+                "url": "#"
+              }
+            },
+            "children": ["text"]
+          }
+        ]
+      }
+    },
+    
+    "figmaMappings": {
+      "componentName": {
+        "Section": {
+          "pattern": "section",
+          "rules": {
+            "alwaysWrap": true,
+            "requiredClasses": ["padding-global"],
+            "paddingSize": "large"
+          }
+        },
+        "Card": {
+          "pattern": "card",
+          "rules": {
+            "container": "column"
+          }
+        },
+        "Button": {
+          "pattern": "button",
+          "rules": {
+            "detectBy": ["name", "style"],
+            "namePatterns": ["button", "btn", "cta"],
+            "stylePatterns": ["hasBackground", "hasBorderRadius"]
+          }
+        }
+      },
+      "layerName": {
+        "Heading": {
+          "type": "Heading",
+          "tag": "h1",
+          "rules": {
+            "sizeMapping": {
+              "24px": "h1",
+              "20px": "h2",
+              "18px": "h3"
+            }
+          }
+        },
+        "Body": {
+          "type": "Paragraph",
+          "tag": "p"
+        },
+        "Link": {
+          "type": "Link",
+          "tag": "a"
+        }
+      },
+      "styleMapping": {
+        "spacing": {
+          "padding": {
+            "small": "padding-section-small",
+            "medium": "padding-section-medium",
+            "large": "padding-section-large"
+          }
+        },
+        "layout": {
+          "maxWidth": {
+            "60rem": "container-small",
+            "70rem": "container-medium",
+            "80rem": "container-large"
+          },
+          "grid": {
+            "2columns": "2-col-grid",
+            "3columns": "3-col-grid"
+          }
+        }
+      }
+    },
+    
+    "conversionRules": {
+      "structure": {
+        "enforceHierarchy": true,
+        "defaultStructure": [
+          "section",
+          "container",
+          "content"
+        ],
+        "autoWrap": {
+          "sections": true,
+          "containers": true
+        }
+      },
+      "classNaming": {
+        "convention": "kebab-case",
+        "prefixes": {
+          "section": "section_",
+          "component": "comp_",
+          "utility": ""
+        }
+      },
+      "defaults": {
+        "sectionPadding": "large",
+        "containerSize": "large",
+        "buttonStyle": "primary"
+      }
+    }
+  }
